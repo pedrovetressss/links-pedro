@@ -197,9 +197,9 @@ section{padding:56px 24px}
 .phone-wrap::before{content:"";position:absolute;left:-72px;bottom:-16px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.55),rgba(198,245,66,.12) 45%,transparent 70%);filter:blur(6px);z-index:0}
 .phone-wrap::after{content:"";position:absolute;left:-58px;bottom:-12px;width:104px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(7px);z-index:1}
 .phone-wrap .phone{position:relative;z-index:2;transform:rotateY(-7deg) rotateX(2deg);transform-origin:center}
-.drive-card{overflow:visible;margin-top:126px}
-.drive-card img.chatao-cena{position:absolute;right:-42%;top:-34%;width:62%;height:auto;object-fit:contain;border-radius:0;z-index:3;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));transform:scaleX(-1);transform-origin:18% 88%;animation:chataoFlutua 3.6s ease-in-out infinite}
-@keyframes chataoFlutua{0%,100%{transform:translateY(0) rotate(1deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(-1deg) scaleX(-1)}}
+.drive-card{overflow:visible;margin-top:24px}
+.drive-card img.chatao-cena{position:absolute;left:calc(100% - 26px);top:16%;width:118px;height:auto;object-fit:contain;border-radius:0;z-index:4;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));transform:scaleX(-1) rotate(8deg);transform-origin:12% 40%;animation:chataoFlutua 3.6s ease-in-out infinite}
+@keyframes chataoFlutua{0%,100%{transform:translateY(0) rotate(8deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(5deg) scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.chatao-cena{animation:none}}
 </style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
@@ -213,7 +213,7 @@ section{padding:56px 24px}
 <div class="hero-copy">
 <div class="role reveal" data-r="role">IA • NEGÓCIOS</div>
 <h1 style="display:block;font-size:46px;font-weight:900;line-height:1.02;letter-spacing:-.03em">Conectando IA<br>a <span style="color:var(--lime)">negócios</span>.</h1>
-<p style="margin-top:16px;font-size:16px;line-height:1.45;color:rgba(244,241,255,.82);max-width:320px">Construindo em tempo real o editor que posta por mim todo dia e a comunidade onde eu ensino tudo sobre IA.</p><div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i></div>
+<p style="margin-top:16px;font-size:16px;line-height:1.45;color:rgba(244,241,255,.82);max-width:320px">Construindo em tempo real o editor que posta por mim todo dia e a comunidade onde eu ensino o que eu faço.</p><div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i></div>
 </div></header>
 
 <section class="ponte"><p class="kicker">DUAS PORTAS</p><h2>Você escolhe<br>por onde entra</h2><p class="lead"><b>Chatão Edita</b> pra postar todo dia sem editar. <b>Drive AI</b> pra aprender e automatizar processos.</p></section>
@@ -236,7 +236,7 @@ section{padding:56px 24px}
 <div class="playhead" id="playhead"></div>
 </div>
 <div class="render"><span id="renderLabel">MONTANDO</span><div class="bar"><i id="renderBar"></i></div><span id="renderPct">0%</span></div>
-<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Quero editar assim</span> <span class="arr">→</span></a>
+<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Ver o editor na Drive AI</span> <span class="arr">→</span></a>
 </section>
 
 <section id="drive">
@@ -246,7 +246,7 @@ section{padding:56px 24px}
 <div class="islands"><span>Aprendiz</span><span>Praticante</span><span>Profissional</span><span>Especialista</span><span>Referência</span></div>
 <div class="chips"><span><i></i><span><b>15 ilhas</b> pra começar grátis</span></span><span><i></i><span>Sem saber <b>programar</b></span></span><span><i></i><span><b>Projetos prontos</b> pra copiar</span></span><span><i></i><span>Um <b>método novo</b> todo mês</span></span></div>
 <div class="drive-card" id="driveCard">
-<p>Cursos, aulas e projetos prontos pra automatizar seu negócio e criar ferramentas e apps sem saber programar. Muita coisa que cobram caro por aí, aqui você começa grátis.</p>
+<p>Métodos prontos e projetos pra copiar pra automatizar seu negócio e criar ferramentas e apps sem saber programar. Muita coisa que cobram caro por aí, aqui você começa grátis.</p>
 <div class="phone-wrap"><div class="phone" id="mascote"><div class="telas" id="telas">
 <div class="tela"><small>INÍCIO</small><h3>Seu passo<br>de hoje</h3><div class="card lime">Criar página de vendas<span>Sem programar</span></div><div class="card">Carrossel pronto<span>Você só aprova</span></div><div class="card">Vídeo animado<span>Com seu logo</span></div></div>
 <div class="tela"><small>BIBLIOTECA</small><h3>Métodos<br>prontos</h3><div class="card">Página de vendas<span>Passo a passo</span></div><div class="card">Automação de conteúdo<span>Prompt pra copiar</span></div><div class="card">Season do mês<span>Método novo</span></div></div>
