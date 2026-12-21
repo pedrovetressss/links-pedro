@@ -129,6 +129,18 @@ body.capture #page{will-change:transform}
 .cta.outline{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .app-link{display:block;text-align:center;margin-top:24px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
 .islands span{transition:none}
+<style>/* 8 pontos aprovados: sistema único */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--t-selo:11px;--t-corpo:16px;--t-lead:17px;--t-h2:44px;--t-cap:24px}
+section{padding:var(--s5) var(--s3)}
+.ponte{padding-bottom:var(--s2)}
+h2{font-size:var(--t-h2)} .lead{font-size:var(--t-lead);margin-top:var(--s2)}
+.kicker,.hero .role{font-size:var(--t-selo)}
+.caption{font-size:var(--t-cap);margin-top:var(--s3)}
+.cta{padding:14px 20px;font-size:15px;margin-top:var(--s3)}
+.cta .arr{font-size:17px}
+.preview,.timeline,.drive-card,.chips{margin-top:var(--s3)}
+.fecho{padding:var(--s5) var(--s3) 72px}
+.chips>span{min-height:44px}
 </style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
@@ -144,7 +156,8 @@ body.capture #page{will-change:transform}
 <p style="margin-top:16px;font-size:16px;line-height:1.45;color:rgba(244,241,255,.82);max-width:320px">Construindo em público as ferramentas que eu uso pra crescer. Você entra por onde fizer sentido.</p><div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i></div>
 </div></header>
 
-<div class="transB"><div class="row out" id="rowOut"><span class="seg">SEM ABRIR EDITOR <em>•</em>&nbsp;</span><span class="seg">SEM ABRIR EDITOR <em>•</em>&nbsp;</span><span class="seg">SEM ABRIR EDITOR <em>•</em>&nbsp;</span><span class="seg">SEM ABRIR EDITOR <em>•</em>&nbsp;</span></div><div class="row sol" id="rowSol"><span class="seg">EDITA <b>SOZINHO</b>&nbsp;</span><span class="seg">EDITA <b>SOZINHO</b>&nbsp;</span><span class="seg">EDITA <b>SOZINHO</b>&nbsp;</span><span class="seg">EDITA <b>SOZINHO</b>&nbsp;</span></div></div>
+<section class="ponte"><p class="kicker">DUAS PORTAS</p><h2>Você escolhe<br>por onde entra</h2><p class="lead"><b>Chatão Edita</b> pra postar todo dia sem editar. <b>Drive AI</b> pra aprender e automatizar o negócio.</p></section>
+<div class="transB"><div class="row out" id="rowOut"><span class="seg">POSTA TODO DIA <em>•</em>&nbsp;</span><span class="seg">POSTA TODO DIA <em>•</em>&nbsp;</span><span class="seg">POSTA TODO DIA <em>•</em>&nbsp;</span><span class="seg">POSTA TODO DIA <em>•</em>&nbsp;</span></div><div class="row sol" id="rowSol"><span class="seg">SEM <b>EDITAR</b>&nbsp;</span><span class="seg">SEM <b>EDITAR</b>&nbsp;</span><span class="seg">SEM <b>EDITAR</b>&nbsp;</span><span class="seg">SEM <b>EDITAR</b>&nbsp;</span></div></div>
 <section id="chatao">
 <div class="kicker reveal" data-sec="0">01 · PRA POSTAR TODO DIA</div>
 <h2 class="reveal" data-sec="0">Chatão<br>Edita</h2>
@@ -152,17 +165,17 @@ body.capture #page{will-change:transform}
 <p class="lead reveal" data-sec="0">Eu gravo, mando o vídeo e uma referência. Ele devolve editado igual, pronto pra postar. É assim que eu posto todo dia sem passar horas editando.</p>
 <div class="preview" id="preview">
 <div class="layer antes"><img src="../antes.webp" alt=""></div>
-<div class="layer depois" id="depois"><img id="previewImg" src="../pedro.jpg" alt=""><div class="capchip">editado <b>sozinho</b></div></div>
+<div class="layer depois" id="depois"><img id="previewImg" src="../pedro.jpg" alt=""><div class="capchip">pronto pra <b>postar</b></div></div>
 <div class="scan" id="scan"></div><div class="handle" id="handle">⇔</div>
 <span class="tag tag-antes">ANTES</span><span class="tag tag-depois">DEPOIS</span></div>
 <div class="timeline" id="timeline">
 <div class="ruler"><span id="tlStatus">● EDITANDO</span><span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span></div>
-<div class="track"><label>VÍDEO</label><div class="lane"><div class="clip video">referência</div><div class="clip video2">estilo aprendido</div></div></div>
-<div class="track"><label>LEGENDA</label><div class="lane"><div class="clip cap">corte</div><div class="clip cap2">motion</div><div class="clip cap3">legenda</div></div></div>
-<div class="track"><label>SOM</label><div class="lane"><div class="clip snd" id="wave"></div></div></div>
+<div class="track"><label>GRAVAÇÃO</label><div class="lane"><div class="clip video">referência</div><div class="clip video2">estilo aprendido</div></div></div>
+<div class="track"><label>TEXTO</label><div class="lane"><div class="clip cap">pronto</div><div class="clip cap2">estilo</div><div class="clip cap3">legenda</div></div></div>
+<div class="track"><label>ÁUDIO</label><div class="lane"><div class="clip snd" id="wave"></div></div></div>
 <div class="playhead" id="playhead"></div>
 </div>
-<div class="render"><span>RENDER</span><div class="bar"><i id="renderBar"></i></div><span id="renderPct">0%</span></div>
+<div class="render"><span>PRONTO</span><div class="bar"><i id="renderBar"></i></div><span id="renderPct">0%</span></div>
 <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span>Quero editar assim <span class="arr">→</span></a>
 </section>
 
@@ -276,7 +289,7 @@ function render(t,scrollY){
   $('#previewImg').style.transform='none';
   const ranges=[[0,.46],[.48,.96],[.08,.38],[.42,.68],[.72,.96],[0,1]];
   clips.forEach((el,i)=>el.classList.toggle('on',cyc>=ranges[i][0]&&cyc<=ranges[i][1]));
-  $('#tlStatus').textContent='● '+(cyc<.4?'CORTANDO':cyc<.72?'LEGENDANDO':'MIXANDO SOM');
+  $('#tlStatus').textContent='● '+(cyc<.4?'MONTANDO':cyc<.72?'LEGENDANDO':'FINALIZANDO');
   const rp=Math.floor(cyc*100);
   $('#renderBar').style.width=rp+'%';$('#renderPct').textContent=rp+'%';
   shines.forEach((el,i)=>{const q=((t*.45+i*.37)%1);
