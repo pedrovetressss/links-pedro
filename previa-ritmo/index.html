@@ -141,7 +141,22 @@ h2{font-size:var(--t-h2)} .lead{font-size:var(--t-lead);margin-top:var(--s2)}
 .preview,.timeline,.drive-card,.chips{margin-top:var(--s3)}
 .fecho{padding:var(--s5) var(--s3) 72px}
 .chips>span{min-height:44px}
-</style></head><body>
+<style>/* correcao causa layout */
+:root{--muted:#e2d9f7}
+h2{font-size:40px!important;line-height:1.05!important;letter-spacing:-.01em!important;word-spacing:.04em}
+h1{word-spacing:.04em}
+.lead,.drive-card p,.chips{word-spacing:.02em}
+.lead b{margin:0 .12em}
+section{padding:56px 24px}
+.ponte{border-top:1px solid var(--line);margin-top:8px;padding-top:48px}
+.fecho{padding:56px 24px 110px}
+.topbar{background:linear-gradient(180deg,rgba(22,10,46,.92),rgba(22,10,46,0));padding-bottom:22px}
+.scrollcue{display:none}
+.ruler,.track label,.islands,footer{color:#c9bde8}
+.timeline{overflow:hidden}
+.playhead{top:44px}
+.preview .handle{margin-left:-17px}
+</style></style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
 <header class="hero">
@@ -274,16 +289,16 @@ function render(t,scrollY){
   rowOut.style.transform=`translateX(${24-((scrollY*.35)%wOut)}px)`;
   rowSol.style.transform=`translateX(${24-wSol+((scrollY*.45)%wSol)}px)`;
   const cyc=(t%3.2)/3.2, active=Math.floor(cyc*3)%3;
-  const curPos=[[52+38*Math.sin(t*.9),150+46*Math.cos(t*.7)],[262+34*Math.cos(t*.8+2),356+42*Math.sin(t*.62+1)],[228+24*Math.sin(t*.55+4),414+26*Math.cos(t*.85)]];
+  const curPos=[[18+16*Math.sin(t*.9),470+18*Math.cos(t*.7)],[250+20*Math.cos(t*.8+2),520+16*Math.sin(t*.62+1)],[150+18*Math.sin(t*.55+4),565+14*Math.cos(t*.85)]];
   cursors.forEach((el,i)=>{const p=seg(t,.7+i*.35,1.5+i*.35);
     el.style.opacity=p;
     el.style.transform=`translate(${curPos[i][0]+(1-p)*-90}px,${curPos[i][1]+(1-p)*70}px)`});
   words.forEach((el,i)=>el.classList.toggle('on',i===active));
   const tl=$('#timeline');
-  $('#playhead').style.left=(72+cyc*(tl.clientWidth-86))+'px';
+  $('#playhead').style.left=(84+cyc*Math.max(0,tl.clientWidth-110))+'px';
   bars.forEach((el,i)=>{el.style.transform=
     `scaleY(${.45+.85*Math.abs(Math.sin(t*5+i*.65))*(0.35+0.65*Math.exp(-Math.pow((i/42-cyc)*3.2,2)))})`});
-  const wipeX=8+84*(.5-.5*Math.cos(cyc*Math.PI*2));
+  const wipeX=20+60*(.5-.5*Math.cos(cyc*Math.PI*2));
   $('#scan').style.left=wipeX+'%';$('#handle').style.left=wipeX+'%';
   $('#depois').style.clipPath=`inset(0 0 0 ${wipeX}%)`;
   $('#previewImg').style.transform='none';
