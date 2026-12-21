@@ -12,9 +12,9 @@ body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--i
 .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 22px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:#fff;background:linear-gradient(180deg,rgba(22,10,46,.55),transparent);text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--amber);z-index:51;width:0}
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
-.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;will-change:transform}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,10,46,.28),transparent 30%,transparent 52%,rgba(22,10,46,.78) 82%,var(--bg))}
+.hero{position:relative;height:712px;overflow:hidden;background:var(--bg)}
+.hero .photo{position:absolute;top:0;left:0;width:100%;height:600px;object-fit:cover;object-position:50% 18%;will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,10,46,.18),transparent 30%,transparent 50%,rgba(22,10,46,.82) 74%,var(--bg) 88%)}
 .sweep{position:absolute;top:-20%;bottom:-20%;width:46%;left:0;background:linear-gradient(100deg,transparent,rgba(198,245,66,.22),rgba(244,241,255,.42),transparent);transform:skewX(-14deg);mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
 .hero-copy{position:absolute;left:24px;right:24px;bottom:30px;z-index:6}
 .hero .role{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--amber);margin-bottom:12px}
@@ -123,7 +123,6 @@ body.capture #page{will-change:transform}
 </div></header>
 
 <div class="strip"><div id="strip">CONSTRÓI <em>•</em> MOSTRA RODANDO <em>•</em> CONSTRÓI <em>•</em> MOSTRA RODANDO <em>•</em> CONSTRÓI <em>•</em> MOSTRA RODANDO <em>•</em></div></div>
-<div class="wipe" id="wipe"></div>
 <section id="chatao">
 <div class="kicker reveal" data-sec="0">01 · EDIÇÃO AUTOMÁTICA DE REELS E TIKTOK</div>
 <h2 class="reveal" data-sec="0">Chatão<br>Edita</h2>
@@ -160,9 +159,7 @@ body.capture #page{will-change:transform}
 
 <section class="links">
 <a href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">App Drive AI <span>abrir direto →</span></a>
-<a href="https://pedrovetressss.github.io/drive-app-teste/">Instalador <span>tela de início →</span></a>
 </section>
-<footer><span>CHATÃO EDITA</span><span>DRIVE AI</span></footer>
 
 </div><script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -197,8 +194,7 @@ function render(t,scrollY){
   $('#photo').style.transform=`translateY(${scrollY*.20}px) scale(${1.08-.06*intro+.06*exit})`;
   document.querySelector('.hero-copy').style.transform=`translateY(${scrollY*-.12}px)`;
   document.querySelector('.hero-copy').style.opacity=1-exit*.85;
-  $('#wipe').style.transform=`translateX(${(-46+46*clamp((scrollY-430)/360))}%)`;
-  const sw=seg(t,.15,1.45);
+    const sw=seg(t,.15,1.45);
   $('#sweep').style.transform=`translateX(${-160+420*sw}%) skewX(-14deg)`;
   $('#sweep').style.opacity=sw>0&&sw<1?1:0;
   letters.forEach((el,i)=>{const p=seg(t,.35+i*.08,1.05+i*.08);
