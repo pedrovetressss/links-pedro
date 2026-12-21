@@ -179,6 +179,12 @@ section{padding:56px 24px}
 </style><style>
 .phone{width:128px;height:262px;border:3px solid #3a2a63;border-radius:26px;overflow:hidden;position:relative;background:#f7f5ff;box-shadow:0 18px 40px rgba(0,0,0,.45);justify-self:end;color:#1b1233;font-family:Archivo,system-ui,sans-serif}
 .phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:12px;border-radius:99px;background:#160a2e;z-index:3}
+.phone .statusbar{position:absolute;top:0;left:0;right:0;height:22px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:3px 9px 0 11px;box-sizing:border-box;color:#1b1233;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;pointer-events:none}
+.phone .statusbar .hora{font-size:8.5px;font-weight:700;letter-spacing:.01em;line-height:1}
+.phone .statusbar .sinais{display:flex;align-items:center;gap:3px}
+.phone .statusbar .rede{font-size:7px;font-weight:700;line-height:1}
+.phone .statusbar .bateria{position:relative;width:20px;height:10px;border:1px solid rgba(27,18,51,.45);border-radius:3.5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:5.5px;font-weight:800;line-height:1;color:#fff;background:#1b1233}
+.phone .statusbar .bateria::after{content:"";position:absolute;right:-3px;top:2.5px;width:2px;height:4px;border-radius:0 2px 2px 0;background:rgba(27,18,51,.45)}
 .phone .telas{display:flex;flex-direction:column;transition:transform .75s cubic-bezier(.65,0,.2,1);will-change:transform}
 .tela{height:262px;flex:none;padding:28px 12px 12px;box-sizing:border-box;background:#f7f5ff}
 .tela small{font-family:"JetBrains Mono",monospace;font-size:7px;letter-spacing:.14em;color:#7c3aed;font-weight:700}
@@ -253,7 +259,7 @@ section{padding:56px 24px}
 <div class="chips"><span><i></i><span><b>15 ilhas</b> pra começar grátis</span></span><span><i></i><span>Sem saber <b>programar</b></span></span><span><i></i><span><b>Projetos prontos</b> pra copiar</span></span><span><i></i><span>Um <b>método novo</b> todo mês</span></span></div>
 <div class="drive-card" id="driveCard">
 <p>Métodos prontos e projetos pra copiar pra automatizar seu negócio e criar ferramentas e apps sem saber programar. Muita coisa que cobram caro por aí, aqui você começa grátis.</p>
-<div class="phone-wrap"><div class="phone-float" id="mascote"><div class="phone"><div class="telas" id="telas">
+<div class="phone-wrap"><div class="phone-float" id="mascote"><div class="phone"><div class="statusbar" aria-hidden="true"><span class="hora">9:41</span><span class="sinais"><svg width="11" height="7" viewBox="0 0 11 7" fill="#1b1233"><rect x="0" y="4.5" width="1.8" height="2.5" rx=".6"/><rect x="3" y="3.2" width="1.8" height="3.8" rx=".6"/><rect x="6" y="1.8" width="1.8" height="5.2" rx=".6"/><rect x="9" y="0" width="1.8" height="7" rx=".6"/></svg><span class="rede">5G</span><span class="bateria">100</span></span></div><div class="telas" id="telas">
 <div class="tela"><small>INÍCIO</small><h3>Seu passo<br>de hoje</h3><div class="card lime">Criar página de vendas<span>Sem programar</span></div><div class="card">Carrossel pronto<span>Você só aprova</span></div><div class="card">Vídeo animado<span>Com seu logo</span></div></div>
 <div class="tela"><small>BIBLIOTECA</small><h3>Métodos<br>prontos</h3><div class="card">Página de vendas<span>Passo a passo</span></div><div class="card">Automação de conteúdo<span>Prompt pra copiar</span></div><div class="card">Season do mês<span>Método novo</span></div></div>
 <div class="tela"><small>NEGÓCIOS</small><h3>IA no seu<br>negócio</h3><div class="card lime">Vender mais<span>Conteúdo todo dia</span></div><div class="card">Automatizar processos<span>Sem equipe técnica</span></div><div class="card">Criar apps<span>Descreve e monta</span></div></div>
