@@ -192,7 +192,7 @@ function render(t,scrollY){
 
   const intro=seg(t,0,1.5);
   const exit=clamp((scrollY-300)/560);
-  $('#photo').style.transform=`translateY(${scrollY*.20}px) scale(${1.10-.08*intro+.06*exit})`;
+  $('#photo').style.transform=`translateY(${scrollY*.48}px) scale(${1.10-.08*intro+.16*exit})`;
   document.querySelector('.hero-copy').style.transform=`translateY(${scrollY*-.12}px)`;
   document.querySelector('.hero-copy').style.opacity=1-exit*.85;
     const wb=document.querySelector('#wipeBand'); if(wb) wb.style.transform=`translateX(${(-16+16*clamp((scrollY-500)/560))}%)`;
