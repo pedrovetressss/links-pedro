@@ -265,7 +265,7 @@ function render(t,scrollY){
 
   const intro=seg(t,0,1.5);
   const exit=clamp((scrollY-300)/560);
-  $('#photo').style.transform=`translateY(${scrollY*.20}px) scale(${1.14-.14*intro+.06*exit})`;
+  $('#photo').style.transform=`translateY(${scrollY*.20}px) scale(${1.18-.18*intro+.06*exit})`;
   document.querySelector('.hero-copy').style.transform=`translateY(${scrollY*-.03}px)`;
   document.querySelector('.hero-copy').style.opacity=1-exit*.85;
   const sw=seg(t,.15,1.45);
