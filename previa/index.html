@@ -288,9 +288,43 @@ if(params.has('t')){
 .switcher a.on{background:#c6f542;color:#1a2405}
 body.capture .switcher{display:none}
 
+
+/* ===== SISTEMA: escala tipográfica e grade de 8px (prévia inteira) =====
+   Tipo: 11 rótulo mono · 14 apoio · 16 texto/botão · 26 legenda · 36 transição B · 46 títulos
+   Espaço: múltiplos de 8 (4 só em detalhe interno), margem lateral única de 24px */
+.hero-copy{bottom:32px}
+.hero .role{font-size:11px;letter-spacing:.14em;margin-bottom:12px}
+.hero h1{font-size:46px!important;line-height:1.02!important;letter-spacing:-.03em!important}
+.scrollcue{margin-top:32px}
+.scrollcue i{width:48px}
+section{padding:32px 24px 40px}
+.kicker{font-size:11px;letter-spacing:.14em}
+h2{font-size:46px;line-height:1;letter-spacing:-.03em;margin-top:12px}
+.caption{font-size:26px;line-height:1.15;margin-top:24px}
+.lead{font-size:16px;line-height:1.55;margin-top:16px}
+.preview{margin-top:32px}
+.preview .capchip{font-size:16px;padding:8px 12px;bottom:16px}
+.timeline{margin-top:24px;padding:16px}
+.ruler{font-size:10px;letter-spacing:.12em;padding:0 0 12px}
+.track{margin-top:12px}
+.track label{font-size:10px;letter-spacing:.12em}
+.render{margin-top:16px;font-size:11px;letter-spacing:.12em}
+.cta{margin-top:24px;padding:18px 22px;font-size:16px}
+.path{margin-top:24px}
+.islands{margin-top:12px;font-size:10px}
+.chips{margin-top:24px;gap:8px}
+.chips span{padding:10px 16px;font-size:14px}
+.drive-card{margin-top:24px;padding:24px;gap:16px}
+.drive-card p{font-size:16px;line-height:1.55}
+.drive-card img{width:128px;height:128px}
+.links{padding-top:8px;padding-bottom:48px}
+.links a{padding:24px 0 12px;font-size:16px}
+.links a span{font-size:14px}
+
 /* A — timeline viva */
-body[data-op="a"] .wipe{height:44px}
-.transA{position:relative;margin:-6px 24px 0;padding:20px 0 4px}
+body[data-op="a"] .wipe{height:40px}
+body[data-op="a"] #chatao{padding-top:24px}
+.transA{position:relative;margin:0 24px;padding:24px 0 8px}
 .transA .ruler2{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;color:#8f83b8;padding-bottom:10px;border-bottom:1px solid rgba(244,241,255,.16)}
 .transA .ruler2 b{color:#c6f542}
 .transA .trk{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;margin-top:10px}
@@ -308,17 +342,18 @@ body[data-op="a"] .wipe{height:44px}
 
 /* B — legenda gigante */
 body[data-op="b"] .wipe{display:none}
-.transB{position:relative;overflow:hidden;padding:14px 0 6px}
-body[data-op="b"] #chatao{padding-top:20px}
-.transB .row{white-space:nowrap;font-weight:900;font-size:38px;letter-spacing:-.02em;line-height:1.12;will-change:transform}
+.transB{position:relative;overflow:hidden;padding:24px 0 8px}
+body[data-op="b"] #chatao{padding-top:24px}
+.transB .row{white-space:nowrap;font-weight:900;font-size:36px;letter-spacing:-.02em;line-height:1.1;will-change:transform}
 .transB .row.out{color:transparent;-webkit-text-stroke:1.2px rgba(244,241,255,.38)}
-.transB .row.sol{color:#f4f1ff;margin-top:10px}
+.transB .row.sol{color:#f4f1ff;margin-top:12px}
 .transB .row.sol b{background:#c6f542;color:#1a2405;padding:.02em .15em;border-radius:7px;display:inline-block;transform:rotate(-1.5deg);font-weight:900}
 .transB .row em{font-style:normal;color:#c6f542;-webkit-text-stroke:0}
 .transB .seg{display:inline-block}
 
 /* C — corte seco, foto fatiada */
-body[data-op="c"] .wipe{height:52px}
+body[data-op="c"] .wipe{height:48px}
+body[data-op="c"] #chatao{padding-top:24px}
 body[data-op="c"] .shade{z-index:3}body[data-op="c"] .ghost{z-index:4}
 .slice{position:absolute;top:0;left:0;width:100%;height:548px;object-fit:cover;object-position:50% 18%;will-change:transform;pointer-events:none}
 .slice.s1{clip-path:polygon(0 0,100% 0,100% 33%,0 40%);z-index:2}
@@ -384,7 +419,8 @@ body[data-op="c"] .shade{z-index:3}body[data-op="c"] .ghost{z-index:4}
       flash.style.opacity=(f>0&&f<1)?.32:0;
     };
   }
-  if(tick){const start=performance.now();const loop=now=>{tick((now-start)/1000);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+  const heroCopy=document.querySelector('.hero-copy');
+  if(tick){const start=performance.now();const loop=now=>{tick((now-start)/1000);heroCopy.style.transform=`translateY(${scrollY*-.03}px)`;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   const y=parseInt(q.get('y')||'0',10);
   if(y){scrollTo(0,y);setTimeout(()=>scrollTo(0,y),120);setTimeout(()=>scrollTo(0,y),500)}
 })();
