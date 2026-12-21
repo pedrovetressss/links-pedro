@@ -105,7 +105,7 @@ body.capture #page{will-change:transform}
 .timeline{box-shadow:0 24px 60px rgba(0,0,0,.35);box-shadow:0 18px 44px rgba(0,0,0,.35)}
 #tlStatus{color:var(--amber);font-weight:700}
 .wipe{height:104px;position:relative;overflow:hidden;background:var(--bg)}
-.wipe i{position:absolute;inset:14px -12% 14px -12%;background:linear-gradient(100deg,var(--amber) 0 18%,#7c3aed 18% 46%,#1b0e38 46%);clip-path:polygon(0 62%,100% 0,100% 100%,0 100%);will-change:transform}
+.wipe i{position:absolute;inset:14px 0 14px -12%;background:linear-gradient(100deg,var(--amber) 0 18%,#7c3aed 18% 46%,#1b0e38 46%);clip-path:polygon(0 62%,100% 0,100% 100%,0 100%);will-change:transform}
 .topfade{position:fixed;top:0;left:0;right:0;height:190px;z-index:40;pointer-events:none;background:linear-gradient(180deg,rgba(22,10,46,.88),rgba(22,10,46,0))}
 .topshade{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 90px);z-index:45;pointer-events:none;background:linear-gradient(180deg,rgba(22,10,46,.46),rgba(22,10,46,0))}
 </style></head><body>
@@ -196,7 +196,7 @@ function render(t,scrollY){
   $('#photo').style.transform=`translateY(${scrollY*.20}px) scale(${1.10-.08*intro+.06*exit})`;
   document.querySelector('.hero-copy').style.transform=`translateY(${scrollY*-.12}px)`;
   document.querySelector('.hero-copy').style.opacity=1-exit*.85;
-    const wb=document.querySelector('#wipeBand'); if(wb) wb.style.transform=`translateX(${(-16+16*clamp((scrollY-500)/560))}%)`;
+    const wb=document.querySelector('#wipeBand'); if(wb) wb.style.transform=`translateX(${(-16+16*clamp((scrollY-420)/380))}%)`;
   const sw=seg(t,.15,1.45);
   $('#sweep').style.transform=`translateX(${-160+420*sw}%) skewX(-14deg)`;
   $('#sweep').style.opacity=sw>0&&sw<1?1:0;
