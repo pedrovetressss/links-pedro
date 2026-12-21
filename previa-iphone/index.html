@@ -199,9 +199,14 @@ section{padding:56px 24px}
 .phone-float{position:relative;z-index:2;will-change:transform;transform-origin:calc(100% - 30px) -28px}
 .phone-wrap .phone{position:relative;z-index:2;transform:rotateY(-7deg) rotateX(2deg);transform-origin:center}
 .drive-card{overflow:visible;margin-top:24px}
-.drive-card img.chatao-cena{position:absolute;left:calc(100% - 30px);right:auto;top:-28px;width:64px;height:auto;object-fit:contain;border-radius:0;z-index:4;pointer-events:none;filter:drop-shadow(-6px 12px 8px rgba(0,0,0,.55));transform:scaleX(-1) rotate(4deg);transform-origin:50% 30%}
+.chatao-wrap{position:absolute;left:calc(100% - 30px);right:auto;top:-28px;width:64px;z-index:4;pointer-events:none;filter:drop-shadow(-6px 12px 8px rgba(0,0,0,.55));transform:scaleX(-1) rotate(4deg);transform-origin:50% 30%}
+.chatao-wrap img.chatao-cena{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}
+.chatao-wrap .palpebra{position:absolute;background:#05051a;border-radius:45% 45% 55% 55%;transform:scaleY(0);transform-origin:50% 0;animation:chataoPisca 5.2s ease-in-out infinite}
+.chatao-wrap .palpebra.esq{left:21.5%;top:41.8%;width:15.5%;height:10.5%;rotate:-3deg}
+.chatao-wrap .palpebra.dir{left:52.5%;top:36.8%;width:13.5%;height:10%;rotate:8deg}
+@keyframes chataoPisca{0%,90.5%,100%{transform:scaleY(0)}93%,94.5%{transform:scaleY(1)}97%{transform:scaleY(0)}}
 @keyframes chataoFlutua{0%,100%{transform:translateY(0) rotate(8deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(5deg) scaleX(-1)}}
-@media (prefers-reduced-motion:reduce){.chatao-cena{animation:none}}
+@media (prefers-reduced-motion:reduce){.chatao-cena,.chatao-wrap .palpebra{animation:none}}
 </style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
@@ -254,7 +259,7 @@ section{padding:56px 24px}
 <div class="tela"><small>NEGÓCIOS</small><h3>IA no seu<br>negócio</h3><div class="card lime">Vender mais<span>Conteúdo todo dia</span></div><div class="card">Automatizar processos<span>Sem equipe técnica</span></div><div class="card">Criar apps<span>Descreve e monta</span></div></div>
 <div class="tela"><small>PROJETOS</small><h3>Prontos<br>pra copiar</h3><div class="card">CRM de WhatsApp<span>Projeto completo</span></div><div class="card">Grupos de ofertas<span>Comissão automática</span></div><div class="card lime">Seu JARVIS<span>Assistente pessoal</span></div></div>
 <div class="tela"><small>JORNADA</small><h3>Você vira<br>referência</h3><div class="card">Aprendiz → Referência<div class="barra"><i style="width:82%"></i></div></div><div class="card lime">15 ilhas<span>Grátis pra começar</span></div><div class="card">Certificado<span>Progresso salvo</span></div></div>
-</div></div><img class="chatao-cena" src="../chatao-cena.webp" alt="Chatão"></div></div>
+</div></div><span class="chatao-wrap"><img class="chatao-cena" src="../chatao-cena.webp" alt="Chatão"><i class="palpebra esq"></i><i class="palpebra dir"></i></span></div></div>
 </div>
 <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Começar grátis</span> <span class="arr">→</span></a>
 </section>
