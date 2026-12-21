@@ -308,7 +308,7 @@ function render(t,scrollY){
   rowOut.style.transform=`translateX(${24-((scrollY*.35)%wOut)}px)`;
   rowSol.style.transform=`translateX(${24-wSol+((scrollY*.45)%wSol)}px)`;
   const cyc=(t%3.2)/3.2, active=Math.floor(cyc*3)%3;
-  const curPos=[[52+38*Math.sin(t*.9),150+46*Math.cos(t*.7)],[262+34*Math.cos(t*.8+2),356+42*Math.sin(t*.62+1)],[300+24*Math.sin(t*.55+4),414+26*Math.cos(t*.85)]];
+  const curPos=[[24+14*Math.sin(t*.9),300+16*Math.cos(t*.7)],[252+18*Math.cos(t*.8+2),360+14*Math.sin(t*.62+1)],[140+16*Math.sin(t*.55+4),420+12*Math.cos(t*.85)]];
   cursors.forEach((el,i)=>{const p=seg(t,.7+i*.35,1.5+i*.35);
     el.style.opacity=p;
     el.style.transform=`translate(${curPos[i][0]+(1-p)*-90}px,${curPos[i][1]+(1-p)*70}px)`});
