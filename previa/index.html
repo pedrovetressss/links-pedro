@@ -104,8 +104,8 @@ body.capture #page{will-change:transform}
 .clip.on{filter:brightness(1.35);box-shadow:0 0 0 2px rgba(244,241,255,.85),0 0 18px rgba(198,245,66,.55)}
 .timeline{box-shadow:0 18px 44px rgba(0,0,0,.35)}
 #tlStatus{color:var(--amber);font-weight:700}
-.wipe{height:132px;position:relative;overflow:hidden;background:var(--bg);display:flex;align-items:center}
-.wipe i{position:absolute;left:0;width:72%;height:36px;border-radius:6px;background:linear-gradient(90deg,var(--amber) 0 22%,#7c3aed 22% 100%);transform:rotate(-3deg);will-change:transform}
+.wipe{height:104px;position:relative;overflow:hidden;background:var(--bg)}
+.wipe i{position:absolute;inset:14px -12% 14px -12%;background:linear-gradient(100deg,var(--amber) 0 18%,#7c3aed 18% 46%,#1b0e38 46%);clip-path:polygon(0 62%,100% 0,100% 100%,0 100%);will-change:transform}
 </style></head><body>
 <div class="grain"></div><div id="page"><div class="progress" id="progress"></div>
 <div class="topbar"><span></span><span id="tc">00:00</span></div>
@@ -196,7 +196,7 @@ function render(t,scrollY){
   $('#photo').style.transform=`translateY(${scrollY*.20}px) scale(${1.10-.08*intro+.06*exit})`;
   document.querySelector('.hero-copy').style.transform=`translateY(${scrollY*-.12}px)`;
   document.querySelector('.hero-copy').style.opacity=1-exit*.85;
-    const wb=document.querySelector('#wipeBand'); if(wb) wb.style.transform=`translateX(${(-110+230*clamp((scrollY-500)/560))}%) rotate(-3.5deg)`;
+    const wb=document.querySelector('#wipeBand'); if(wb) wb.style.transform=`translateX(${(-16+16*clamp((scrollY-500)/560))}%)`;
   const sw=seg(t,.15,1.45);
   $('#sweep').style.transform=`translateX(${-160+420*sw}%) skewX(-14deg)`;
   $('#sweep').style.opacity=sw>0&&sw<1?1:0;
