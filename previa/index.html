@@ -30,12 +30,12 @@ h2{font-size:52px;font-weight:900;letter-spacing:-.035em;line-height:.98;margin-
 .caption{margin-top:26px;font-size:27px;font-weight:850;letter-spacing:-.01em;display:flex;gap:.32em;flex-wrap:wrap}
 .caption span{padding:.02em .16em;border-radius:6px;transition:none;will-change:transform}
 .caption span.on{background:var(--amber);color:#1a2405;transform:rotate(-2deg) scale(1.1)}
-.timeline{margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;background:#1e1238;position:relative;overflow:hidden}
+.timeline{box-shadow:0 24px 60px rgba(0,0,0,.35);margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;background:#1e1238;position:relative;overflow:hidden}
 .ruler{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;color:#8f83b8;padding:0 2px 10px;border-bottom:1px solid var(--line)}
 .track{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;margin-top:12px}
 .track label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;color:#8f83b8}
 .lane{position:relative;height:34px;background:rgba(244,241,255,.05);border-radius:8px;overflow:hidden}
-.clip{position:absolute;top:4px;bottom:4px;border-radius:6px;transform-origin:left center;will-change:transform,opacity}
+.clip{position:absolute;top:0;height:100%;border-radius:9px;display:flex;align-items:center;padding:0 12px;font:600 12px "IBM Plex Mono",monospace;color:#e9e2ff;background:#2b1a52;white-space:nowrap;transition:filter .25s,transform .25s}
 .clip.video{left:2%;width:44%;background:linear-gradient(90deg,#3b2a63,var(--purple))}
 .clip.video2{left:48%;width:48%;background:linear-gradient(90deg,var(--purple),#a78bfa)}
 .clip.cap{left:8%;width:30%;background:var(--amber)}
@@ -102,7 +102,7 @@ body.capture #page{will-change:transform}
 .preview .tag-depois{right:14px;background:var(--amber);color:#1a2405}
 .preview .handle{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--amber);color:#1a2405;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:0 4px 16px rgba(0,0,0,.45);will-change:left}
 .clip.on{filter:brightness(1.35);box-shadow:0 0 0 2px rgba(244,241,255,.85),0 0 18px rgba(198,245,66,.55)}
-.timeline{box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.timeline{box-shadow:0 24px 60px rgba(0,0,0,.35);box-shadow:0 18px 44px rgba(0,0,0,.35)}
 #tlStatus{color:var(--amber);font-weight:700}
 .wipe{height:104px;position:relative;overflow:hidden;background:var(--bg)}
 .wipe i{position:absolute;inset:14px -12% 14px -12%;background:linear-gradient(100deg,var(--amber) 0 18%,#7c3aed 18% 46%,#1b0e38 46%);clip-path:polygon(0 62%,100% 0,100% 100%,0 100%);will-change:transform}
@@ -118,12 +118,11 @@ body.capture #page{will-change:transform}
 <div class="cursor" data-cur="2"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#f4f1ff" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#f4f1ff;color:#160a2e">som</b></div><div class="sweep" id="sweep"></div>
 <div class="hero-copy">
 <div class="role reveal" data-r="role">IA • NEGÓCIOS</div>
-<h1 id="name"><span>P</span><span>e</span><span>d</span><span>r</span><span>o</span></h1>
-<p class="tag reveal" data-r="tag">Conectando IA a negócios.</p>
+<p class="tag reveal" data-r="tag" style="font-size:16px;color:var(--muted);margin:0 0 6px">Pedro</p><h1 style="display:block;font-size:47px;font-weight:900;line-height:1.05;letter-spacing:-.025em">Conectando IA<br>a <span style="color:var(--amber)">negócios</span>.</h1>
 <div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i>ROLA PRA VER</div>
 </div></header>
 
-<div class="strip"><div id="strip">IA QUE VENDE <em>•</em> TRABALHA POR VOCÊ <em>•</em> IA QUE VENDE <em>•</em> TRABALHA POR VOCÊ <em>•</em> IA QUE VENDE <em>•</em> TRABALHA POR VOCÊ <em>•</em></div></div>
+<div class="strip"><div id="strip">COMUNIDADE DE IA <em>•</em> EDITOR AUTOMÁTICO <em>•</em> COMUNIDADE DE IA <em>•</em> EDITOR AUTOMÁTICO <em>•</em> COMUNIDADE DE IA <em>•</em> EDITOR AUTOMÁTICO <em>•</em></div></div>
 <div class="wipe" aria-hidden="true"><i id="wipeBand"></i></div>
 <section id="chatao">
 <div class="kicker reveal" data-sec="0">01 · EDITOR DE VÍDEO AUTOMÁTICO</div>
