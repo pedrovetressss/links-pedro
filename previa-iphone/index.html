@@ -177,12 +177,21 @@ section{padding:56px 24px}
 /* PLAYER contido */
 .ghost{position:absolute;top:64px;z-index:3;left:0;font-size:118px;font-weight:900;letter-spacing:-.04em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,255,.34);white-space:nowrap;will-change:transform}
 </style><style>
-.phone{width:128px;height:262px;border:3px solid #3a2a63;border-radius:26px;overflow:hidden;position:relative;background:#0d0620;box-shadow:0 18px 40px rgba(0,0,0,.45);justify-self:end}
-.phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:12px;border-radius:99px;background:#0d0620;z-index:3}
-.phone .telas{display:flex;flex-direction:column;animation:rolar 14s ease-in-out infinite}
-.phone .telas img{width:100%;height:262px;object-fit:cover;object-position:top;border-radius:0}
-@keyframes rolar{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-262px)}50%,68%{transform:translateY(-524px)}75%,93%{transform:translateY(-786px)}100%{transform:translateY(-1048px)}}
-@media (prefers-reduced-motion:reduce){.phone .telas{animation:none}}
+.phone{width:128px;height:262px;border:3px solid #3a2a63;border-radius:26px;overflow:hidden;position:relative;background:#f7f5ff;box-shadow:0 18px 40px rgba(0,0,0,.45);justify-self:end;color:#1b1233;font-family:Archivo,system-ui,sans-serif}
+.phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:12px;border-radius:99px;background:#160a2e;z-index:3}
+.phone .telas{display:flex;flex-direction:column;transition:transform .75s cubic-bezier(.65,0,.2,1);will-change:transform}
+.tela{height:262px;flex:none;padding:28px 12px 12px;box-sizing:border-box;background:#f7f5ff}
+.tela small{font-family:"JetBrains Mono",monospace;font-size:7px;letter-spacing:.14em;color:#7c3aed;font-weight:700}
+.tela h3{font-size:17px;line-height:1.05;letter-spacing:-.03em;margin:6px 0 10px}
+.tela .card{background:#fff;border:1px solid #e7e1f7;border-radius:12px;padding:9px;margin-bottom:7px;font-size:9px;font-weight:700;line-height:1.35}
+.tela .card span{display:block;color:#6f6590;font-weight:500;margin-top:2px}
+.tela .lime{background:#c6f542;border-color:#c6f542;color:#1a2405}
+.tela .barra{height:6px;border-radius:99px;background:#e7e1f7;overflow:hidden;margin-top:7px}
+.tela .barra i{display:block;height:100%;background:#7c3aed;border-radius:99px}
+.tela .nav{position:absolute;bottom:8px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:7px;color:#8a7fb0;font-weight:700}
+.path i{transition:box-shadow .4s}
+.islands span{transition:color .4s,opacity .4s}
+@media (prefers-reduced-motion:reduce){.phone .telas{transition:none}}
 </style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
@@ -229,7 +238,13 @@ section{padding:56px 24px}
 <div class="chips"><span><i></i><span><b>15 ilhas</b> pra começar grátis</span></span><span><i></i><span>Sem saber <b>programar</b></span></span><span><i></i><span><b>Projetos prontos</b> pra copiar</span></span><span><i></i><span>Um <b>método novo</b> todo mês</span></span></div>
 <div class="drive-card" id="driveCard">
 <p>Cursos, aulas e projetos prontos pra automatizar seu negócio e criar ferramentas e apps sem saber programar. Muita coisa que cobram caro por aí, aqui você começa grátis.</p>
-<div class="phone" id="mascote"><div class="telas"><img src="assets/inicio-640.webp" alt="Tela inicial do app Drive AI"><img src="assets/biblioteca-640.webp" alt="Biblioteca do app Drive AI"><img src="assets/negocios-640.webp" alt="Tela de negócios do app Drive AI"><img src="assets/projetos-prontos-640.webp" alt="Projetos prontos do app Drive AI"><img src="assets/inicio-640.webp" alt=""></div></div>
+<div class="phone" id="mascote"><div class="telas" id="telas">
+<div class="tela"><small>INÍCIO</small><h3>Seu passo<br>de hoje</h3><div class="card lime">Criar página de vendas<span>Sem programar</span></div><div class="card">Carrossel pronto<span>Você só aprova</span></div><div class="card">Vídeo animado<span>Com seu logo</span></div></div>
+<div class="tela"><small>BIBLIOTECA</small><h3>Métodos<br>prontos</h3><div class="card">Página de vendas<span>Passo a passo</span></div><div class="card">Automação de conteúdo<span>Prompt pra copiar</span></div><div class="card">Season do mês<span>Método novo</span></div></div>
+<div class="tela"><small>NEGÓCIOS</small><h3>IA no seu<br>negócio</h3><div class="card lime">Vender mais<span>Conteúdo todo dia</span></div><div class="card">Automatizar processos<span>Sem equipe técnica</span></div><div class="card">Criar apps<span>Descreve e monta</span></div></div>
+<div class="tela"><small>PROJETOS</small><h3>Prontos<br>pra copiar</h3><div class="card">CRM de WhatsApp<span>Projeto completo</span></div><div class="card">Grupos de ofertas<span>Comissão automática</span></div><div class="card lime">Seu JARVIS<span>Assistente pessoal</span></div></div>
+<div class="tela"><small>JORNADA</small><h3>Você vira<br>referência</h3><div class="card">Aprendiz → Referência<div class="barra"><i style="width:82%"></i></div></div><div class="card lime">15 ilhas<span>Grátis pra começar</span></div><div class="card">Certificado<span>Progresso salvo</span></div></div>
+</div></div>
 </div>
 <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Começar grátis</span> <span class="arr">→</span></a>
 </section>
@@ -301,12 +316,18 @@ function render(t,scrollY){
       $('#driveCard').style.clipPath=`inset(0 0 ${(1-ease(p))*46}% 0 round 22px)`;
       $('#driveCard').style.opacity=ease(p);
       $('#mascote').style.transform=`translateY(${Math.sin(t*1.7)*5}px) rotate(${Math.sin(t*1.3)*2}deg) scale(${1+.025*Math.sin(t*1.7)})`;
-      pathDots.forEach((el,i)=>{const q=ease(clamp(p*1.6-i*.18));
-        el.style.opacity=q;el.style.transform=`scale(${.2+.8*q})`});
-      pathLines.forEach((el,i)=>{const q=ease(clamp(p*1.6-.12-i*.18));
-        el.style.transform=`scaleX(${q})`});
-      islandLabels.forEach((el,i)=>{const q=ease(clamp(p*1.6-i*.18));
-        el.style.opacity=.35+.65*q;el.style.color=q>.6?'var(--lime)':''});
+      const lc=(t%15)/15, nivel=Math.min(4,Math.floor(lc*5)), dentro=lc*5-nivel;
+      pathDots.forEach((el,i)=>{const on=i<=nivel, ativo=i===nivel;
+        el.style.opacity=on?1:.28;
+        el.style.transform=`scale(${ativo?1.55+.18*Math.sin(t*5):on?1:.72})`;
+        el.style.boxShadow=ativo?'0 0 16px rgba(198,245,66,.95)':'none'});
+      pathLines.forEach((el,i)=>{const q=i<nivel?1:i===nivel?clamp(dentro*1.35):0;
+        el.style.transform=`scaleX(${q})`;el.style.opacity=q>0?1:.25});
+      islandLabels.forEach((el,i)=>{const ativo=i===nivel;
+        el.style.opacity=ativo?1:i<nivel?.82:.42;
+        el.style.color=ativo?'var(--lime)':''});
+      const telas=document.getElementById('telas');
+      if(telas)telas.style.transform=`translateY(${-nivel*262}px)`;
     }
   });
 
