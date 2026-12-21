@@ -18,7 +18,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#160a2e;--ink:#f4f1ff;--muted:#cfc6ea;--line:rgba(244,241,255,.16);--purple:#7c3aed;--lime:#c6f542}
 html{scroll-behavior:smooth;background:#160a2e}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+html,body{overflow-x:clip}body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 22px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:#fff;background:transparent;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);z-index:51;width:0}
@@ -198,7 +198,7 @@ section{padding:56px 24px}
 .phone-wrap::after{content:"";position:absolute;left:-58px;bottom:-12px;width:104px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(7px);z-index:1}
 .phone-wrap .phone{position:relative;z-index:2;transform:rotateY(-7deg) rotateX(2deg);transform-origin:center}
 .drive-card{overflow:visible;margin-top:24px}
-.drive-card img.chatao-cena{position:absolute;left:calc(100% - 16px);right:auto;top:10px;width:88px;height:auto;object-fit:contain;border-radius:0;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));transform:scaleX(-1)}
+.drive-card img.chatao-cena{position:absolute;left:calc(100% - 28px);right:auto;top:10px;width:72px;height:auto;object-fit:contain;border-radius:0;z-index:4;pointer-events:none;filter:drop-shadow(-6px 12px 8px rgba(0,0,0,.55));transform:scaleX(-1) rotate(4deg);transform-origin:50% 30%}
 @keyframes chataoFlutua{0%,100%{transform:translateY(0) rotate(8deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(5deg) scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.chatao-cena{animation:none}}
 </style></head><body>
