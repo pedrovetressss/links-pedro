@@ -198,7 +198,7 @@ section{padding:56px 24px}
 .phone-wrap::after{content:"";position:absolute;left:-58px;bottom:-12px;width:104px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(7px);z-index:1}
 .phone-wrap .phone{position:relative;z-index:2;transform:rotateY(-7deg) rotateX(2deg);transform-origin:center}
 .drive-card{overflow:visible;margin-top:126px}
-.chatao-cena{position:absolute;left:4px;bottom:214px;width:140px;height:auto;object-fit:contain;z-index:3;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));animation:chataoFlutua 3.6s ease-in-out infinite}
+.drive-card img.chatao-cena{position:absolute;right:-10px;top:-118px;width:104px;height:auto;object-fit:contain;border-radius:0;z-index:3;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));animation:chataoFlutua 3.6s ease-in-out infinite}
 @keyframes chataoFlutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.chatao-cena{animation:none}}
 </style></head><body>
@@ -322,7 +322,7 @@ function render(t,scrollY){
     }
     if(si===1){
       $('#driveCard').style.transform=`translateY(${(1-ease(p))*44}px) rotate(${(1-ease(p))*-1.6}deg) scale(${.96+.04*ease(p)})`;
-      $('#driveCard').style.clipPath=`inset(0 0 ${(1-ease(p))*46}% 0 round 22px)`;
+      $('#driveCard').style.clipPath=`inset(-160px -30px ${(1-ease(p))*46}% -30px)`;
       $('#driveCard').style.opacity=ease(p);
       $('#mascote').style.transform=`translateY(${Math.sin(t*1.7)*5}px) rotate(${Math.sin(t*1.3)*2}deg) scale(${1+.025*Math.sin(t*1.7)})`;
       const ciclo=7, ct=t%ciclo, marcos=[0,1.15,2.3,3.45,4.6], fim=5.9;
