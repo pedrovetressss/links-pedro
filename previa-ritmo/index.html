@@ -135,9 +135,9 @@ body.capture #page{will-change:transform}
 <header class="hero">
 <img class="photo" id="photo" src="../pedro-luz.webp" alt="Pedro">
 <div class="shade" id="shade"></div><div class="ghost" id="ghost">PLAYER&nbsp;PLAYER</div>
-<div class="cursor" data-cur="0"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#c6f542" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#c6f542;color:#1a2405">corte</b></div>
-<div class="cursor" data-cur="1"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#a78bfa" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#a78bfa;color:#160a2e">legenda</b></div>
-<div class="cursor" data-cur="2"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#f4f1ff" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#f4f1ff;color:#160a2e">som</b></div><div class="sweep" id="sweep"></div>
+<div class="cursor" data-cur="0"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#c6f542" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#c6f542;color:#1a2405">posta</b></div>
+<div class="cursor" data-cur="1"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#a78bfa" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#a78bfa;color:#160a2e">vende</b></div>
+<div class="cursor" data-cur="2"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#f4f1ff" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#f4f1ff;color:#160a2e">automatiza</b></div><div class="sweep" id="sweep"></div>
 <div class="hero-copy">
 <div class="role reveal" data-r="role">IA • NEGÓCIOS</div>
 <h1 style="display:block;font-size:46px;font-weight:900;line-height:1.02;letter-spacing:-.03em">Conectando IA<br>a <span style="color:var(--amber)">negócios</span>.</h1>
@@ -266,7 +266,7 @@ function render(t,scrollY){
     el.style.opacity=p;
     el.style.transform=`translate(${curPos[i][0]+(1-p)*-90}px,${curPos[i][1]+(1-p)*70}px)`});
   const pv=$('#preview'), tl=$('#timeline');
-  const seq=clamp((scrollY+innerHeight*.8-pv.offsetTop)/(pv.offsetHeight+tl.offsetHeight));
+  const seq=(t%4.8)/4.8;
   const wipeP=ease(clamp(seq/.38)), playP=clamp((seq-.34)/.4), rendP=ease(clamp((seq-.72)/.28));
   words.forEach((el,i)=>el.classList.toggle('on',i===Math.min(2,Math.floor(seq*3))));
   $('#playhead').style.left=(72+playP*(tl.clientWidth-86))+'px';
