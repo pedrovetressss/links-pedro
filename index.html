@@ -24,7 +24,7 @@ body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--i
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--amber);z-index:51;width:0}
 .hero{position:relative;height:712px;overflow:hidden;background:var(--bg)}
 .hero .photo{position:absolute;top:16px;left:0;width:100%;height:548px;object-fit:cover;object-position:50% 6%;will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,10,46,.18),transparent 30%,transparent 50%,rgba(22,10,46,.82) 74%,var(--bg) 88%)}
+.hero .shade{position:absolute;top:16px;left:0;right:0;height:548px;will-change:transform;background:linear-gradient(180deg,rgba(22,10,46,.42),transparent 26%,transparent 48%,rgba(22,10,46,.82) 74%,var(--bg) 96%)}
 .sweep{position:absolute;top:-20%;bottom:-20%;width:46%;left:0;background:linear-gradient(100deg,transparent,rgba(198,245,66,.22),rgba(244,241,255,.42),transparent);transform:skewX(-14deg);mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
 .hero-copy{position:absolute;left:24px;right:24px;bottom:30px;z-index:6}
 .hero .role{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--amber);margin-bottom:12px}
@@ -119,18 +119,18 @@ body.capture #page{will-change:transform}
 @media(min-width:640px){body{background:#0d0620}#page{max-width:520px;margin:0 auto;box-shadow:0 0 90px rgba(0,0,0,.55)}.topbar,.progress{max-width:520px;margin:0 auto;left:0;right:0}}
 .topfade{position:fixed;top:0;left:0;right:0;height:190px;z-index:40;pointer-events:none;background:linear-gradient(180deg,rgba(22,10,46,.88),rgba(22,10,46,0))}
 </style></head><body>
-<div class="grain"></div><div class="progress" id="progress"></div><div class="topfade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
+<div class="grain"></div><div class="progress" id="progress"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
 <header class="hero">
 <img class="photo" id="photo" src="pedro.jpg" alt="Pedro">
-<div class="shade"></div><div class="ghost" id="ghost">PLAYER&nbsp;PLAYER</div>
+<div class="shade" id="shade"></div><div class="ghost" id="ghost">PLAYER&nbsp;PLAYER</div>
 <div class="cursor" data-cur="0"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#c6f542" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#c6f542;color:#1a2405">corte</b></div>
 <div class="cursor" data-cur="1"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#a78bfa" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#a78bfa;color:#160a2e">legenda</b></div>
 <div class="cursor" data-cur="2"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#f4f1ff" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#f4f1ff;color:#160a2e">som</b></div><div class="sweep" id="sweep"></div>
 <div class="hero-copy">
 <div class="role reveal" data-r="role">IA • NEGÓCIOS</div>
 <h1 style="display:block;font-size:47px;font-weight:900;line-height:1.05;letter-spacing:-.025em">Conectando IA<br>a <span style="color:var(--amber)">negócios</span>.</h1>
-<div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i>VEJA O QUE RODA</div>
+<div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i>ROLA PRA VER</div>
 </div></header>
 
 <div class="strip"><div id="strip">COMUNIDADE DE IA <em>•</em> EDITOR AUTOMÁTICO <em>•</em> COMUNIDADE DE IA <em>•</em> EDITOR AUTOMÁTICO <em>•</em> COMUNIDADE DE IA <em>•</em> EDITOR AUTOMÁTICO <em>•</em></div></div>
@@ -203,7 +203,7 @@ function render(t,scrollY){
 
   const intro=seg(t,0,1.5);
   const exit=clamp((scrollY-300)/560);
-  $('#photo').style.transform=`translateY(${scrollY*.48}px) scale(${1.10-.08*intro+.16*exit})`;
+  const photoT=`translateY(${scrollY*.48}px) scale(${1.10-.08*intro+.16*exit})`;$('#photo').style.transform=photoT;$('#shade').style.transform=photoT;
   document.querySelector('.hero-copy').style.transform=`translateY(${scrollY*-.12}px)`;
   document.querySelector('.hero-copy').style.opacity=1-exit*.85;
     const wb=document.querySelector('#wipeBand'); if(wb) wb.style.transform=`translateX(${(-16+16*clamp((scrollY-500)/560))}%)`;
