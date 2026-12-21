@@ -308,21 +308,23 @@ body[data-op="a"] .wipe{height:44px}
 
 /* B — legenda gigante */
 body[data-op="b"] .wipe{display:none}
-.transB{position:relative;overflow:hidden;padding:26px 0 22px}
-.transB .row{white-space:nowrap;font-weight:900;letter-spacing:-.03em;line-height:1.02;will-change:transform}
-.transB .row.out{font-size:37px;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,255,.4)}
-.transB .row.sol{font-size:45px;color:#f4f1ff;margin-top:6px}
-.transB .row.sol b{background:#c6f542;color:#1a2405;padding:.01em .16em;border-radius:8px;display:inline-block;transform:rotate(-2deg);font-weight:900}
+.transB{position:relative;overflow:hidden;padding:14px 0 6px}
+body[data-op="b"] #chatao{padding-top:20px}
+.transB .row{white-space:nowrap;font-weight:900;font-size:38px;letter-spacing:-.02em;line-height:1.12;will-change:transform}
+.transB .row.out{color:transparent;-webkit-text-stroke:1.2px rgba(244,241,255,.38)}
+.transB .row.sol{color:#f4f1ff;margin-top:10px}
+.transB .row.sol b{background:#c6f542;color:#1a2405;padding:.02em .15em;border-radius:7px;display:inline-block;transform:rotate(-1.5deg);font-weight:900}
 .transB .row em{font-style:normal;color:#c6f542;-webkit-text-stroke:0}
+.transB .seg{display:inline-block}
 
 /* C — corte seco, foto fatiada */
-body[data-op="c"] .wipe{height:64px}
+body[data-op="c"] .wipe{height:52px}
 body[data-op="c"] .shade{z-index:3}body[data-op="c"] .ghost{z-index:4}
 .slice{position:absolute;top:0;left:0;width:100%;height:548px;object-fit:cover;object-position:50% 18%;will-change:transform;pointer-events:none}
 .slice.s1{clip-path:polygon(0 0,100% 0,100% 33%,0 40%);z-index:2}
 .slice.s2{clip-path:polygon(0 40%,100% 33%,100% 66%,0 72%);z-index:2}
 .slice.s3{clip-path:polygon(0 72%,100% 66%,100% 100%,0 100%);z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 99%);mask-image:linear-gradient(180deg,#000 62%,transparent 99%)}
-.cutflash{position:absolute;top:-10%;bottom:-10%;width:22%;left:0;z-index:4;background:linear-gradient(100deg,transparent,rgba(198,245,66,.34),rgba(244,241,255,.42),transparent);transform:skewX(-14deg);mix-blend-mode:screen;pointer-events:none;opacity:0;will-change:transform,opacity}
+.cutflash{position:absolute;top:-10%;bottom:-10%;width:16%;left:0;z-index:4;background:linear-gradient(100deg,transparent,rgba(198,245,66,.34),rgba(244,241,255,.42),transparent);transform:skewX(-14deg);mix-blend-mode:screen;pointer-events:none;opacity:0;will-change:transform,opacity}
 </style>
 <script>
 (function(){
@@ -359,15 +361,14 @@ body[data-op="c"] .shade{z-index:3}body[data-op="c"] .ghost{z-index:4}
   }
   if(op==='b'){
     const el=document.createElement('div');el.className='transB';
-    el.innerHTML=`<div class="row out" id="rowOut">SEM ABRIR EDITOR <em>•</em> SEM ABRIR EDITOR <em>•</em> SEM ABRIR EDITOR <em>•</em></div>
-      <div class="row sol" id="rowSol">edita <b>sozinho</b> edita <b>sozinho</b> edita <b>sozinho</b></div>`;
+    const segOut='<span class="seg">SEM ABRIR EDITOR <em>•</em>&nbsp;</span>', segSol='<span class="seg">EDITA <b>SOZINHO</b>&nbsp;</span>';
+    el.innerHTML=`<div class="row out" id="rowOut">${segOut.repeat(4)}</div><div class="row sol" id="rowSol">${segSol.repeat(4)}</div>`;
     strip.after(el);
-    const out=el.querySelector('#rowOut'), sol=el.querySelector('#rowSol'); const wOut=out.scrollWidth/3, wSol=sol.scrollWidth/3;
+    const out=el.querySelector('#rowOut'), sol=el.querySelector('#rowSol'); const segO=out.querySelector('.seg'), segS=sol.querySelector('.seg');
     tick=(t)=>{
-      out.style.transform=`translateX(${-((scrollY*.55+t*14)%wOut)}px)`;
-      sol.style.transform=`translateX(${-wSol+((scrollY*.8+t*20)%wSol)}px)`;
-      const bs=sol.querySelectorAll('b'), act=Math.floor(t/0.9)%3;
-      bs.forEach((b,i)=>{b.style.transform=`rotate(${i===act?-3:-1}deg) scale(${i===act?1.12:1})`});
+      const wOut=segO.offsetWidth, wSol=segS.offsetWidth;
+      out.style.transform=`translateX(${24-((scrollY*.35)%wOut)}px)`;
+      sol.style.transform=`translateX(${24-wSol+((scrollY*.45)%wSol)}px)`;
     };
   }
   if(op==='c'){
@@ -376,11 +377,11 @@ body[data-op="c"] .shade{z-index:3}body[data-op="c"] .ghost{z-index:4}
     const flash=document.createElement('div');flash.className='cutflash';hero.appendChild(flash);
     tick=()=>{
       const p=clamp(scrollY/520), e=ease(p);
-      const off=[-15,11,-8];
-      slices.forEach((s,i)=>{s.style.transform=`translate(${off[i]*e}px,${scrollY*.20}px) scale(${1.03-.01*e})`});
+      const off=[-13,9,-7];
+      slices.forEach((s,i)=>{s.style.transform=`translate(${off[i]*e}px,${scrollY*.20}px) scale(1.02)`;s.style.filter=`drop-shadow(0 1px 0 rgba(198,245,66,${.5*e}))`});
       const f=clamp((p-.25)/.5);
       flash.style.transform=`translateX(${-160+460*f}%) skewX(-14deg)`;
-      flash.style.opacity=(f>0&&f<1)?.4:0;
+      flash.style.opacity=(f>0&&f<1)?.32:0;
     };
   }
   if(tick){const start=performance.now();const loop=now=>{tick((now-start)/1000);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
