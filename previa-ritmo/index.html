@@ -178,19 +178,21 @@ section{padding:56px 24px}
 .fecho{padding:48px 24px 56px}
 .fecho .cta{margin-top:12px}
 .app-link{margin-top:20px;padding-bottom:8px}
+/* PLAYER contido */
+.ghost{left:24px;right:24px;top:72px;font-size:min(17.5vw,80px);letter-spacing:-.02em;text-align:left;overflow:visible;max-width:none}
 </style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
 <header class="hero">
 <img class="photo" id="photo" src="../pedro-luz.webp" alt="Pedro">
-<div class="shade" id="shade"></div><div class="ghost" id="ghost">PLAYER&nbsp;PLAYER</div>
+<div class="shade" id="shade"></div><div class="ghost" id="ghost">PLAYER</div>
 <div class="cursor" data-cur="0"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#c6f542" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#c6f542;color:#1a2405">posta</b></div>
 <div class="cursor" data-cur="1"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#a78bfa" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#a78bfa;color:#160a2e">vende</b></div>
 <div class="cursor" data-cur="2"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 1 L18 12 L10 14 L13 22 L9 24 L6 15 L2 19 Z" fill="#f4f1ff" stroke="#160a2e" stroke-width="1.5"/></svg><b style="background:#f4f1ff;color:#160a2e">automatiza</b></div><div class="sweep" id="sweep"></div>
 <div class="hero-copy">
 <div class="role reveal" data-r="role">IA • NEGÓCIOS</div>
 <h1 style="display:block;font-size:46px;font-weight:900;line-height:1.02;letter-spacing:-.03em">Conectando IA<br>a <span style="color:var(--lime)">negócios</span>.</h1>
-<p style="margin-top:16px;font-size:16px;line-height:1.45;color:rgba(244,241,255,.82);max-width:320px">Construindo em público as ferramentas que eu uso pra crescer. Você entra por onde fizer sentido.</p><div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i></div>
+<p style="margin-top:16px;font-size:16px;line-height:1.45;color:rgba(244,241,255,.82);max-width:320px">Construindo em público o editor que posta por mim todo dia e a comunidade onde eu ensino o que funciona.</p><div class="scrollcue reveal" data-r="cue"><i id="cueLine"></i></div>
 </div></header>
 
 <section class="ponte"><p class="kicker">DUAS PORTAS</p><h2>Você escolhe<br>por onde entra</h2><p class="lead"><b>Chatão Edita</b> pra postar todo dia sem editar. <b>Drive AI</b> pra aprender e automatizar o negócio.</p></section>
@@ -305,7 +307,7 @@ function render(t,scrollY){
     }
   });
 
-  $('#ghost').style.transform=`translateX(${-40-((t*26)%340)-scrollY*.18}px)`;
+  $('#ghost').style.transform=`translateX(${Math.sin(t*.45)*10-Math.min(scrollY,300)*.04}px)`;
   const wOut=segO.offsetWidth, wSol=segS.offsetWidth;
   rowOut.style.transform=`translateX(${24-((scrollY*.35)%wOut)}px)`;
   rowSol.style.transform=`translateX(${24-wSol+((scrollY*.45)%wSol)}px)`;
