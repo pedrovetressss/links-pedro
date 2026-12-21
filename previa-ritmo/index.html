@@ -167,6 +167,17 @@ section{padding:56px 24px}
 .islands span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .preview .capchip{z-index:5;bottom:20px}
 .timeline{overflow:hidden}.playhead{max-width:2px}
+</style><style>/* ajustes finais */
+.preview .capchip{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:6;white-space:nowrap;background:rgba(22,10,46,.88);border:1px solid rgba(198,245,66,.55);color:#f4f1ff;font-weight:800;font-size:16px;padding:8px 12px;border-radius:10px;pointer-events:none}
+.preview .capchip b{background:var(--lime);color:#1a2405;padding:0 .14em;border-radius:4px}
+.timeline{overflow:hidden}
+.playhead{top:44px;bottom:12px}
+.path{padding:0 calc(10% - 6px)}
+.islands span{display:block;text-align:center;justify-self:center}
+.chips>span{justify-content:center;text-align:center}
+.fecho{padding:48px 24px 56px}
+.fecho .cta{margin-top:12px}
+.app-link{margin-top:20px;padding-bottom:8px}
 </style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
@@ -191,8 +202,8 @@ section{padding:56px 24px}
 <p class="lead reveal" data-sec="0">Eu gravo, mando o vídeo e uma referência. Ele devolve editado igual, pronto pra postar. É assim que eu posto todo dia sem passar horas editando.</p>
 <div class="preview" id="preview">
 <div class="layer antes"><img src="../antes.webp" alt=""></div>
-<div class="layer depois" id="depois"><img id="previewImg" src="../pedro.jpg" alt=""><div class="capchip">pronto pra <b>postar</b></div></div>
-<div class="scan" id="scan"></div><div class="handle" id="handle">⇔</div>
+<div class="layer depois" id="depois"><img id="previewImg" src="../pedro.jpg" alt=""></div>
+<div class="scan" id="scan"></div><div class="handle" id="handle">⇔</div><div class="capchip">pronto pra <b>postar</b></div>
 <span class="tag tag-antes">ANTES</span><span class="tag tag-depois">DEPOIS</span></div>
 <div class="timeline" id="timeline">
 <div class="ruler"><span id="tlStatus">● EDITANDO</span><span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span></div>
@@ -251,9 +262,8 @@ function render(t,scrollY){
   const max=Math.max(1,doc.scrollHeight-innerHeight);
   const prog=clamp(scrollY/max);
   $('#progress').style.width=(prog*100)+'%';
-  const frames=Math.floor(prog*12*24);
-  const f=frames%24,s=Math.floor(frames/24)%60,m=Math.floor(frames/1440);
-  $('#tc').textContent=`${String(s).padStart(2,'0')}:${String(f).padStart(2,'0')}`;
+  const segTotal=Math.round(prog*12);
+  $('#tc').textContent=`00:${String(segTotal).padStart(2,'0')}`;
 
   const intro=seg(t,0,1.5);
   const exit=clamp((scrollY-300)/560);
@@ -306,7 +316,7 @@ function render(t,scrollY){
     el.style.transform=`translate(${curPos[i][0]+(1-p)*-90}px,${curPos[i][1]+(1-p)*70}px)`});
   words.forEach((el,i)=>el.classList.toggle('on',i===active));
   const tl=$('#timeline');
-  $('#playhead').style.left=(84+cyc*Math.max(0,tl.clientWidth-84-26))+'px';
+  $('#playhead').style.left=(84+cyc*Math.max(0,tl.clientWidth-84-18))+'px';
   bars.forEach((el,i)=>{el.style.transform=
     `scaleY(${.45+.85*Math.abs(Math.sin(t*5+i*.65))*(0.35+0.65*Math.exp(-Math.pow((i/42-cyc)*3.2,2)))})`});
   const wipeX=20+60*(.5-.5*Math.cos(cyc*Math.PI*2));
