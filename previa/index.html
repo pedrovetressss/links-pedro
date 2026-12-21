@@ -202,7 +202,7 @@ function render(t,scrollY){
   letters.forEach((el,i)=>{const p=seg(t,.35+i*.08,1.05+i*.08);
     el.style.transform=`translateY(${(1-p)*112}%) rotate(${(1-p)*4}deg)`});
   const role=seg(t,.2,.8),tag=seg(t,.95,1.5),cue=seg(t,1.25,1.8);
-  const setR=(k,p)=>{const el=document.querySelector(`[data-r="${k}"]`);
+  const setR=(k,p)=>{const el=document.querySelector(`[data-r="${k}"]`);if(!el)return;
     el.style.opacity=p;el.style.transform=`translateY(${(1-p)*18}px)`};
   setR('role',role);setR('tag',tag);setR('cue',cue);
   $('#cueLine').style.transform=`scaleX(${.35+.65*(0.5+0.5*Math.sin(t*2.4))})`;
