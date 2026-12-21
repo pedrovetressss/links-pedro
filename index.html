@@ -15,23 +15,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;background:#0b021d;color:#f6f1ff;min-height:100dvh;display:flex;justify-content:center;padding:40px 20px 48px}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(600px 400px at 50% -80px,#3a0078 0%,#0b021d 60%);color:#f6f1ff;min-height:100dvh;display:flex;justify-content:center;padding:44px 20px 48px}
 main{width:100%;max-width:480px}
-.topo{text-align:center;margin-bottom:32px}
-.topo img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:top}
-.topo h1{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;margin-top:16px}
+.topo{text-align:center;margin-bottom:34px}
+.topo img{width:116px;height:116px;border-radius:50%;object-fit:cover}
+.topo h1{font-family:'Bricolage Grotesque',sans-serif;font-size:38px;margin-top:16px;letter-spacing:-.01em}
 .topo p{color:#c9a8ff;margin-top:6px;font-size:16px}
-.card{display:block;text-decoration:none;color:#f6f1ff;background:#1b0039;border:1px solid #500397;border-radius:24px;padding:26px;margin-bottom:16px}
+.card{display:block;text-decoration:none;color:#f6f1ff;background:#1b0039;border:1px solid #3a0078;border-radius:28px;padding:28px;margin-bottom:16px;overflow:hidden}
 .card:active{transform:scale(.99)}
-.card .tag{color:#dfff3f;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;margin:8px 0}
-.card p{color:#d9ccf5;line-height:1.5}
-.card .cta{display:block;text-align:center;background:#dfff3f;color:#1b0039;font-weight:700;border-radius:999px;padding:15px;margin-top:20px;font-size:17px}
-.card.secundario .cta{background:#500397;color:#f6f1ff}
+.tag{color:#c9a8ff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;margin:10px 0;letter-spacing:-.01em}
+.card h2 em{font-style:normal;color:#dfff3f}
+.card p{color:#d9ccf5;line-height:1.55;font-size:16px}
+.cta{display:block;text-align:center;background:#dfff3f;color:#1b0039;font-weight:700;border-radius:999px;padding:16px;margin-top:22px;font-size:17px}
+.legenda{margin:22px 0 4px;background:#0b021d;border:1px solid #3a0078;border-radius:18px;padding:20px 16px;text-align:center}
+.legenda .palavras{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;line-height:1.25}
+.legenda .palavras span{opacity:.25;animation:acende 3.6s infinite}
+.legenda .palavras span:nth-child(2){animation-delay:.45s}
+.legenda .palavras span:nth-child(3){animation-delay:.9s;color:#dfff3f;display:inline-block}
+.legenda .palavras span:nth-child(4){animation-delay:1.35s}
+.legenda .palavras span:nth-child(5){animation-delay:1.8s}
+@keyframes acende{0%,8%{opacity:.25;transform:scale(1)}14%,82%{opacity:1}14%{transform:scale(1.12) rotate(-2deg)}22%,100%{transform:scale(1) rotate(0)}92%,100%{opacity:.25}}
+.regua{height:10px;margin-top:18px;border-radius:5px;background:repeating-linear-gradient(90deg,#500397 0 2px,transparent 2px 18px);position:relative}
+.regua::after{content:"";position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:#dfff3f;animation:varre 3.6s linear infinite}
+@keyframes varre{from{left:0}to{left:calc(100% - 3px)}}
+.drive{display:flex;gap:18px;align-items:center}
+.drive img{width:104px;height:104px;object-fit:contain;flex:none}
+.drive h2{font-size:28px;margin:6px 0}
+.drive .cta{background:#500397;color:#f6f1ff;padding:13px;margin-top:16px}
 .direto{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.direto a{text-align:center;text-decoration:none;color:#f6f1ff;border:1px solid #500397;border-radius:16px;padding:16px 8px;font-weight:700}
-footer{text-align:center;color:#7e74a8;margin-top:32px;font-size:14px}
-@media(min-width:900px){main{max-width:880px}.funis{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{margin-bottom:0}}
+.direto a{text-align:center;text-decoration:none;color:#f6f1ff;border:1px solid #3a0078;border-radius:16px;padding:16px 8px;font-weight:700;background:rgba(27,0,57,.6)}
+footer{text-align:center;color:#7e74a8;margin-top:34px;font-size:14px}
+@media(min-width:900px){main{max-width:900px}.funis{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch}.card{margin-bottom:0}.drive{flex-direction:column;text-align:center;justify-content:center}.drive img{width:150px;height:150px}}
+@media(prefers-reduced-motion:reduce){.legenda .palavras span,.regua::after{animation:none}.legenda .palavras span{opacity:1}}
 </style>
 </head>
 <body>
@@ -44,15 +60,22 @@ footer{text-align:center;color:#7e74a8;margin-top:32px;font-size:14px}
   <div class="funis">
     <a class="card" href="https://pedrovetressss.github.io/comunidade-drive-v3/">
       <span class="tag">Edição automática</span>
-      <h2>Chatão Edita</h2>
-      <p>Clona o estilo de qualquer Reels ou TikTok e edita seu vídeo nesse estilo: corte, legenda, motion e ritmo.</p>
+      <h2>Chatão <em>Edita</em></h2>
+      <p>Clona o estilo de qualquer Reels ou TikTok e edita seu vídeo nesse estilo: corte, legenda dentro da cena, motion e ritmo.</p>
+      <div class="legenda" aria-hidden="true">
+        <div class="palavras"><span>seu</span> <span>vídeo</span> <span>editado</span> <span>sozinho</span> <span>assim</span></div>
+        <div class="regua"></div>
+      </div>
       <span class="cta">Ver na página da Drive AI</span>
     </a>
-    <a class="card secundario" href="https://pedrovetressss.github.io/comunidade-drive-v3/">
-      <span class="tag">Comunidade e app</span>
-      <h2>Drive AI</h2>
-      <p>Aprenda a usar IA de verdade, com método, jornada e ferramentas pra criar.</p>
-      <span class="cta">Entrar na Drive AI</span>
+    <a class="card drive" href="https://pedrovetressss.github.io/comunidade-drive-v3/">
+      <img src="mascote.webp" alt="Mascote Drive AI trabalhando">
+      <div>
+        <span class="tag">Comunidade e app</span>
+        <h2>Drive AI</h2>
+        <p>Aprenda a usar IA de verdade, com método, jornada e ferramentas pra criar. Comece grátis.</p>
+        <span class="cta">Entrar na Drive AI</span>
+      </div>
     </a>
   </div>
   <div class="direto">
