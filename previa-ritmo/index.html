@@ -141,7 +141,7 @@ h2{font-size:var(--t-h2)} .lead{font-size:var(--t-lead);margin-top:var(--s2)}
 .preview,.timeline,.drive-card,.chips{margin-top:var(--s3)}
 .fecho{padding:var(--s5) var(--s3) 72px}
 .chips>span{min-height:44px}
-<style>/* correcao causa layout */
+/* correcao causa layout */
 :root{--muted:#e2d9f7}
 h2{font-size:40px!important;line-height:1.05!important;letter-spacing:-.01em!important;word-spacing:.04em}
 h1{word-spacing:.04em}
@@ -156,7 +156,18 @@ section{padding:56px 24px}
 .timeline{overflow:hidden}
 .playhead{top:44px}
 .preview .handle{margin-left:-17px}
-</style></style></head><body>
+</style><style>/* 6 bugs */
+.topshade,.topfade{display:none!important}
+.hero .photo{opacity:1!important;z-index:1}
+.hero .shade{z-index:2;background:linear-gradient(180deg,transparent 55%,rgba(22,10,46,.85) 88%,var(--bg))}
+.ghost{z-index:3}.cursor{z-index:4}.hero-copy{z-index:6}
+.cta{isolation:isolate}.cta .shine{z-index:0!important;opacity:.35}
+.cta>*:not(.shine){position:relative;z-index:2}
+.islands{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:9px}
+.islands span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.preview .capchip{z-index:5;bottom:20px}
+.timeline{overflow:hidden}.playhead{max-width:2px}
+</style></head><body>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
 <header class="hero">
@@ -191,7 +202,7 @@ section{padding:56px 24px}
 <div class="playhead" id="playhead"></div>
 </div>
 <div class="render"><span id="renderLabel">MONTANDO</span><div class="bar"><i id="renderBar"></i></div><span id="renderPct">0%</span></div>
-<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span>Quero editar assim <span class="arr">→</span></a>
+<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Quero editar assim</span> <span class="arr">→</span></a>
 </section>
 
 <section id="drive">
@@ -204,14 +215,14 @@ section{padding:56px 24px}
 <p>Cursos, aulas e projetos prontos pra automatizar seu negócio e criar ferramentas e apps sem saber programar. Muita coisa que cobram caro por aí, aqui você começa grátis.</p>
 <img id="mascote" src="../mascote.webp" alt="">
 </div>
-<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span>Começar grátis <span class="arr">→</span></a>
+<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Começar grátis</span> <span class="arr">→</span></a>
 </section>
 
 <section class="fecho">
 <div class="kicker">E AGORA?</div>
 <h2>Escolhe por onde<br>começar</h2>
-<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span>Editar meu vídeo <span class="arr">→</span></a>
-<a class="cta outline" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span>Entrar na Drive AI <span class="arr">→</span></a>
+<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Editar meu vídeo</span> <span class="arr">→</span></a>
+<a class="cta outline" href="https://pedrovetressss.github.io/comunidade-drive-v3/"><span class="shine"></span><span>Entrar na Drive AI</span> <span class="arr">→</span></a>
 <a class="app-link" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Já é membro? Abrir o app →</a>
 </section>
 
@@ -289,13 +300,13 @@ function render(t,scrollY){
   rowOut.style.transform=`translateX(${24-((scrollY*.35)%wOut)}px)`;
   rowSol.style.transform=`translateX(${24-wSol+((scrollY*.45)%wSol)}px)`;
   const cyc=(t%3.2)/3.2, active=Math.floor(cyc*3)%3;
-  const curPos=[[18+16*Math.sin(t*.9),470+18*Math.cos(t*.7)],[250+20*Math.cos(t*.8+2),520+16*Math.sin(t*.62+1)],[150+18*Math.sin(t*.55+4),565+14*Math.cos(t*.85)]];
+  const curPos=[[24+14*Math.sin(t*.9),300+16*Math.cos(t*.7)],[252+18*Math.cos(t*.8+2),360+14*Math.sin(t*.62+1)],[140+16*Math.sin(t*.55+4),420+12*Math.cos(t*.85)]];
   cursors.forEach((el,i)=>{const p=seg(t,.7+i*.35,1.5+i*.35);
     el.style.opacity=p;
     el.style.transform=`translate(${curPos[i][0]+(1-p)*-90}px,${curPos[i][1]+(1-p)*70}px)`});
   words.forEach((el,i)=>el.classList.toggle('on',i===active));
   const tl=$('#timeline');
-  $('#playhead').style.left=(84+cyc*Math.max(0,tl.clientWidth-110))+'px';
+  $('#playhead').style.left=(84+cyc*Math.max(0,tl.clientWidth-84-26))+'px';
   bars.forEach((el,i)=>{el.style.transform=
     `scaleY(${.45+.85*Math.abs(Math.sin(t*5+i*.65))*(0.35+0.65*Math.exp(-Math.pow((i/42-cyc)*3.2,2)))})`});
   const wipeX=20+60*(.5-.5*Math.cos(cyc*Math.PI*2));
