@@ -19,9 +19,20 @@ nav button{background:none;border:0;font:inherit;color:inherit}nav .on{color:#7c
 .sheet.open{transform:none}.sheet p{color:#e2d9f7}
 .chatao{width:92px;position:absolute;right:-8px;top:-46px;filter:drop-shadow(0 12px 16px rgba(22,10,46,.25));animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px) rotate(1.15deg)}}
+
+.linkbar{position:relative;margin-top:118px}
+.linkbar input{margin-top:0;padding-right:88px}
+.sentado{position:absolute;right:10px;bottom:calc(100% - 25px);width:118px;z-index:2;pointer-events:none;transform-origin:50% 86%;animation:balanco 3.4s ease-in-out infinite alternate}
+.sentado img{width:100%;display:block;position:relative;z-index:1;filter:drop-shadow(0 6px 8px rgba(22,10,46,.18))}
+.sentado:before{content:"";position:absolute;left:16%;bottom:21px;width:68%;height:11px;background:rgba(22,10,46,.30);border-radius:50%;filter:blur(5px);z-index:0}
+.palpebra{position:absolute;z-index:2;background:#070412;border-radius:50%;filter:blur(1px);transform:scaleY(0);transform-origin:50% 0;animation:pisca 1.7s infinite}
+.palpebra.e{left:20%;top:40.5%;width:19%;height:9.5%;rotate:-6deg}
+.palpebra.d{left:49%;top:36.5%;width:18%;height:9.5%;rotate:-16deg}
+@keyframes pisca{0%,86%,100%{transform:scaleY(0)}91%,94%{transform:scaleY(1.15)}}
+@keyframes balanco{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
 .dots{position:fixed;top:18px;left:0;right:0;text-align:center;letter-spacing:8px;color:#a78bfa;font-size:10px}
 </style></head><body><div class="dots" id="dots">●○○○○</div><main class="track" id="track">
-<section><div class="k">01 · REFERÊNCIA</div><h1>Qual estilo<br>você quer clonar?</h1><p>Cole o link ou envie o vídeo. O Chatão aprende e edita no mesmo estilo.</p><div class="card"><img class="chatao" src="../chatao-transparente.webp"><b>Referência</b><input placeholder="Link do reel ou TikTok"><button class="cta" onclick="go(2)">Continuar</button></div></section>
+<section><div class="k">01 · REFERÊNCIA</div><h1>Qual estilo<br>você quer clonar?</h1><p>Cole o link ou envie o vídeo. O Chatão aprende e edita no mesmo estilo.</p><div class="card"><b>Referência</b><div class="linkbar"><div class="sentado"><img src="chatao-sentado.webp" alt="Chatão sentado na barra do link, pincel na mão"><i class="palpebra e"></i><i class="palpebra d"></i></div><input placeholder="Link do reel ou TikTok"></div><button class="cta" onclick="go(2)">Continuar</button></div></section>
 <section><div class="k">MEUS VÍDEOS</div><h1>Seus vídeos</h1><div class="card"><span class="tag">PRONTO</span><h3 style="margin-top:12px">Vídeo de hoje</h3><p>Estilo clonado · legenda na cena</p></div><div class="card"><span class="tag n">EDITANDO</span><h3 style="margin-top:12px">Próximo vídeo</h3><div class="bar"><i></i></div></div></section>
 <section><div class="k">EDITANDO</div><h1>Clonando o estilo</h1><div class="video">legenda <b>viva</b> na cena</div><div class="bar"><i></i></div><p style="margin-top:12px">Corte, legenda e som acompanhando a referência.</p><button class="cta" onclick="sheet.classList.add('open')">Aprovar quadros</button></section>
 <section><div class="k">PRONTO</div><h1>Seu vídeo está pronto</h1><div class="video">▶ <b>pronto pra postar</b></div><button class="cta">Baixar vídeo</button><div class="card"><div class="k">DRIVE AI</div><h3 style="margin:8px 0">Aprenda e automatize sua rotina</h3><p>Comunidade de IA com métodos prontos.</p></div></section>
