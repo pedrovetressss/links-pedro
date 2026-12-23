@@ -154,6 +154,7 @@ section{padding:56px 24px}
 .timeline{overflow:hidden}
 .playhead{top:44px}
 .preview .handle{margin-left:-17px}
+.topo-solido{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 2px);background:#160a2e;z-index:49;pointer-events:none}
 </style><style>/* 6 bugs */
 .hero .photo{opacity:1!important}
 .ghost{position:absolute;top:64px;z-index:3;left:0;font-size:118px;font-weight:900;letter-spacing:-.04em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,255,.34);white-space:nowrap;will-change:transform}.cursor{z-index:4}.hero-copy{z-index:6}
@@ -213,7 +214,7 @@ section{padding:56px 24px}
 @keyframes chataoPisca{0%,88%,100%{transform:scaleY(0)}92%,94%{transform:scaleY(1)}97%{transform:scaleY(0)}}
 @keyframeschataoFlutua{0%,100%{transform:translateY(0) rotate(8deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(5deg) scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.chatao-cena,.chatao-wrap .palpebra{animation:none}}
-</style></head><body>
+</style></head><body><div class="topo-solido" aria-hidden="true"></div>
 <div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
 <header class="hero">
