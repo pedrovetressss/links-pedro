@@ -255,6 +255,7 @@ section{padding:56px 24px}
 <section id="drive">
 <div class="kicker reveal" data-sec="1">02 · ONDE EU ENSINO O QUE EU FAÇO</div>
 <h2 class="reveal" data-sec="1">Drive AI</h2>
+<div class="caption" id="caption2"><span>aprende</span><span>aplica</span><span>automatiza</span></div>
 <div class="path" id="path"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
 <div class="islands"><span>Aprendiz</span><span>Praticante</span><span>Profissional</span><span>Especialista</span><span>Referência</span></div>
 <div class="chips"><span><i></i><span><b>15 ilhas</b> pra começar grátis</span></span><span><i></i><span>Sem saber <b>programar</b></span></span><span><i></i><span><b>Projetos prontos</b> pra copiar</span></span><span><i></i><span>Um <b>método novo</b> todo mês</span></span></div>
@@ -371,7 +372,7 @@ function render(t,scrollY){
   cursors.forEach((el,i)=>{const p=seg(t,.7+i*.35,1.5+i*.35);
     el.style.opacity=p;
     el.style.transform=`translate(${curPos[i][0]+(1-p)*-90}px,${curPos[i][1]+(1-p)*70}px)`});
-  words.forEach((el,i)=>el.classList.toggle('on',i===active));
+  words.forEach((el,i)=>el.classList.toggle('on',i===active)); $$('#caption2 span').forEach((el,i)=>el.classList.toggle('on',i===active));
   const tl=$('#timeline');
   $('#playhead').style.left=(84+cyc*Math.max(0,tl.clientWidth-84-18))+'px';
   bars.forEach((el,i)=>{el.style.transform=
