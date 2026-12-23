@@ -122,7 +122,7 @@ body.capture #page{will-change:transform}
 #tlStatus{color:var(--lime);font-weight:700}
 @media(min-width:640px){body{background:#0d0620}#page{max-width:520px;margin:0 auto;box-shadow:0 0 90px rgba(0,0,0,.55)}.topbar,.progress{max-width:520px;margin:0 auto;left:0;right:0}}
 .topfade{position:fixed;top:0;left:0;right:0;height:190px;z-index:40;pointer-events:none;background:linear-gradient(180deg,rgba(22,10,46,.88),rgba(22,10,46,0))}
-.topshade{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 90px);z-index:45;pointer-events:none;background:linear-gradient(180deg,rgba(22,10,46,.78),rgba(22,10,46,0))}
+.topshade{display:none}
 .fecho{padding:64px 24px 72px}
 .fecho h2{margin-bottom:24px}
 .fecho .cta{margin-top:12px}
@@ -215,7 +215,7 @@ section{padding:56px 24px}
 @keyframeschataoFlutua{0%,100%{transform:translateY(0) rotate(8deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(5deg) scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.chatao-cena,.chatao-wrap .palpebra{animation:none}}
 </style></head><body><div class="topo-solido" aria-hidden="true"></div>
-<div class="grain"></div><div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
+<div class="progress" id="progress"></div><div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
 <header class="hero">
 <img class="photo" id="photo" src="pedro-luz-leve.webp" alt="Pedro">
