@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pedrovetressss.github.io/links-pedro/og-clean2.jpg">
 <meta name="theme-color" content="#160a2e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="image" href="pedro-luz-leve.webp">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -23,7 +23,7 @@ html,body{overflow-x:clip}body{font-family:Archivo,system-ui,sans-serif;backgrou
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 22px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:#fff;background:transparent;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
 .progress{display:none}
 .hero{position:relative;height:712px;overflow:hidden;background:linear-gradient(180deg,#160a2e 0,#160a2e 18%,#2a1a4a 34%,#160a2e 62%)}
-.hero .photo{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:50% 0;background:var(--bg);will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+.hero .photo{transform:scale(1.18);position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:50% 0;background:var(--bg);will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#160a2e 0,rgba(22,10,46,.42) 12%,transparent 26%,transparent 48%,rgba(22,10,46,.82) 74%,var(--bg) 96%)}
 .sweep{position:absolute;top:-20%;bottom:-20%;width:46%;left:0;background:linear-gradient(100deg,transparent,rgba(198,245,66,.22),rgba(244,241,255,.42),transparent);transform:skewX(-14deg);mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
 .hero-copy{position:absolute;left:24px;right:24px;bottom:32px;z-index:6}
@@ -155,6 +155,7 @@ section{padding:56px 24px}
 .playhead{top:44px}
 .preview .handle{margin-left:-17px}
 .topo-solido{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 2px);background:#160a2e;z-index:49;pointer-events:none}
+[data-r]{opacity:0}h1 span{transform:translateY(112%) rotate(4deg)}
 </style><style>/* 6 bugs */
 .hero .photo{opacity:1!important}
 .ghost{position:absolute;top:64px;z-index:3;left:0;font-size:118px;font-weight:900;letter-spacing:-.04em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,255,.34);white-space:nowrap;will-change:transform}.cursor{z-index:4}.hero-copy{z-index:6}
