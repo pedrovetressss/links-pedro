@@ -21,7 +21,7 @@ html{scroll-behavior:smooth;background:#160a2e}
 html,body{overflow-x:clip}body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 22px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:#fff;background:transparent;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
-.progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);z-index:51;width:0}
+.progress{display:none}
 .hero{position:relative;height:712px;overflow:hidden;background:linear-gradient(180deg,#160a2e 0,#160a2e 18%,#2a1a4a 34%,#160a2e 62%)}
 .hero .photo{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:50% 0;background:var(--bg);will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#160a2e 0,rgba(22,10,46,.42) 12%,transparent 26%,transparent 48%,rgba(22,10,46,.82) 74%,var(--bg) 96%)}
@@ -303,7 +303,7 @@ function render(t,scrollY){
   const doc=document.documentElement;
   const max=Math.max(1,doc.scrollHeight-innerHeight);
   const prog=clamp(scrollY/max);
-  $('#progress').style.width=(prog*100)+'%';
+  const _p=$('#progress'); if(_p) _p.style.width=(prog*100)+'%';
   const segTotal=Math.round(prog*12);
   $('#tc').textContent=`00:${String(segTotal).padStart(2,'0')}`;
 
