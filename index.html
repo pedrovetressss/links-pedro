@@ -215,10 +215,39 @@ section{padding:56px 24px}
 @keyframes chataoPisca{0%,88%,100%{transform:scaleY(0)}92%,94%{transform:scaleY(1)}97%{transform:scaleY(0)}}
 @keyframeschataoFlutua{0%,100%{transform:translateY(0) rotate(8deg) scaleX(-1)}50%{transform:translateY(-6px) rotate(5deg) scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.chatao-cena,.chatao-wrap .palpebra{animation:none}}
-</style><style>/* desktop: mesma pagina, so mais larga (zoom proporcional, sem mudar design/motion/mobile) */
-@media(min-width:900px){#page{zoom:1.45}}
-@media(min-width:1280px){#page{zoom:1.75}}
-@media(min-width:1700px){#page{zoom:2}}
+</style><style>/* desktop de verdade: mesma identidade/motions, mobile intocado */
+@media(min-width:1024px){
+body{background:var(--bg)}
+#page{max-width:none;box-shadow:none}
+.topbar{max-width:none;padding:20px 6vw}
+.hero{height:min(100svh,980px);min-height:700px}
+.hero .photo{left:auto;right:0;width:58%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 16%;-webkit-mask-image:none;mask-image:none}
+.hero .shade{background:linear-gradient(90deg,var(--bg) 0,rgba(22,10,46,.72) 30%,transparent 58%),linear-gradient(180deg,rgba(22,10,46,.55) 0,transparent 26%,transparent 62%,var(--bg) 98%)}
+.ghost{font-size:210px;top:96px}
+.cursor{scale:1.4}
+.hero-copy{left:6vw;right:auto;width:min(580px,46vw);bottom:auto;top:50%;transform:translateY(-50%)}
+.hero-copy h1{font-size:clamp(64px,6vw,96px)!important}
+.hero-copy p{font-size:19px!important;max-width:440px!important}
+section{padding:110px 6vw}
+section>*{max-width:1180px;margin-left:auto;margin-right:auto}
+section>.transB{max-width:none}
+h2{font-size:68px!important}
+.lead{font-size:19px;max-width:58ch}
+.caption{font-size:34px}
+.transB .row{font-size:52px}
+.preview{height:520px}
+.timeline{padding:24px}
+.lane{height:44px}
+.chips{grid-template-columns:repeat(4,1fr)}
+.islands{font-size:12px;max-width:900px}
+.path{max-width:900px}
+.drive-card{grid-template-columns:1fr 280px;padding:44px}
+.drive-card p{font-size:19px;max-width:52ch}
+.phone-wrap{scale:1.65;justify-self:center}
+.cta{max-width:640px;padding:20px 28px;font-size:17px}
+.fecho{padding:110px 6vw}
+footer{padding:40px 6vw 56px}
+}
 </style></head><body>
 <div class="topshade"></div><div id="page"><div class="topbar"><span></span><span id="tc">00:00</span></div>
 
