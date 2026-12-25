@@ -234,14 +234,19 @@ mask-composite:intersect}
 .hero-copy h1{font-size:clamp(54px,4.6vw,88px)!important;white-space:nowrap}
 .hero-copy p{font-size:19px!important;max-width:460px!important}
 section{--pad:max(6vw,calc((100vw - 1180px)/2));padding:110px var(--pad)}
-section>*{max-width:1180px;margin-left:0;margin-right:auto}
+section{text-align:center}
+section>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.lead{margin-left:auto;margin-right:auto;text-align:center}
+.caption{justify-content:center}
+.cta{margin-left:auto;margin-right:auto}
+.drive-card{text-align:left}
 section>.transB{max-width:none;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad))}
 h2{font-size:68px!important}
 .lead{font-size:19px;max-width:58ch}
 .caption{font-size:34px}
 .transB .row{font-size:52px}
-.preview{height:460px}
-.preview .layer img{object-position:50% 20%}
+.preview{height:600px;max-width:980px}
+.preview .layer img{object-position:50% 30%}
 .timeline{padding:24px}
 .lane{height:44px}
 .chips{grid-template-columns:repeat(4,1fr)}
@@ -252,7 +257,8 @@ h2{font-size:68px!important}
 .phone-wrap{scale:1.22;justify-self:center}
 .drive-card{min-height:430px;align-items:center}
 .cta{max-width:640px;padding:20px 28px;font-size:17px}
-.fecho{padding:110px max(6vw,calc((100vw - 1180px)/2))}
+.fecho{padding:110px max(6vw,calc((100vw - 1180px)/2));text-align:center}
+.fecho .cta{margin-left:auto;margin-right:auto}
 footer{padding:40px max(6vw,calc((100vw - 1180px)/2)) 56px}
 }
 </style></head><body>
@@ -333,7 +339,7 @@ clips=$$('.clip'), shines=$$('.cta .shine'), arrs=$$('.cta .arr'),
 pathDots=$$('#path i'), pathLines=$$('#path b'), islandLabels=$$('.islands span');
 const secs=[$('#chatao'),$('#drive')], cursors=$$('.cursor');
 const rowOut=$('#rowOut'), rowSol=$('#rowSol'), segO=rowOut.querySelector('.seg'), segS=rowSol.querySelector('.seg');
-if(innerWidth>=1024){[rowOut,rowSol].forEach(r=>{const segs=[...r.children];segs.forEach(x=>r.appendChild(x.cloneNode(true)))})}
+if(innerWidth>=1024){[rowOut,rowSol].forEach(r=>{const segs=[...r.children];segs.forEach(x=>r.appendChild(x.cloneNode(true)))});$('#ghost').innerHTML='FOUNDER&nbsp;FOUNDER&nbsp;FOUNDER&nbsp;'}
 
 function captureScroll(t){
   if(t<1.8)return 0;
@@ -405,7 +411,7 @@ function render(t,scrollY){
     }
   });
 
-  const _g=$('#ghost');_g.style.transform=innerWidth>=1024?`translateX(${-(t*46)%(_g.scrollWidth/2)-scrollY*.18}px)`:`translateX(${-40-((t*26)%340)-scrollY*.18}px)`;
+  const _g=$('#ghost');_g.style.transform=innerWidth>=1024?`translateX(${-(t*46)%(_g.scrollWidth/3)-scrollY*.18}px)`:`translateX(${-40-((t*26)%340)-scrollY*.18}px)`;
   const wOut=segO.offsetWidth, wSol=segS.offsetWidth;
   rowOut.style.transform=`translateX(${(innerWidth>=1024?0:24)-((scrollY*.35)%wOut)}px)`;
   rowSol.style.transform=`translateX(${(innerWidth>=1024?0:24)-wSol+((scrollY*.45)%wSol)}px)`;
